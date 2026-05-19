@@ -1,0 +1,617 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+@font-face {
+    font-family: inter;
+    src: url(./assets/inter.regular.ttf);
+}
+
+main {
+    width: 100%;
+    min-height: 100vh;
+    /* background-color: red; */
+    padding: clamp(1.5rem, 1.056rem + 2.22vw, 3rem) clamp(3rem, 1.815rem + 5.93vw, 7rem);
+}
+
+/* ---------------NAV-BAR------------------- */
+nav {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    /* background-color: aqua; */
+}
+
+.nav-1 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+}
+
+.nav-1 img {
+    width: clamp(4rem, 3.022rem + 4.89vw, 7.3rem);
+    object-fit: cover;
+    display: block;
+}
+
+.nav-1 p {
+    font-size: clamp(0.6rem, 0.481rem + 0.59vw, 1rem);
+    padding: clamp(0.3rem, 0.241rem + 0.3vw, 0.5rem);
+    background-color: #EDDED5;
+    border-radius: 1.5rem;
+}
+
+.nav-2 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 0.704rem + 1.48vw, 2rem);
+}
+
+.nav-2 a {
+    text-decoration: none;
+    color: black;
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    width: fit-content;
+}
+
+.nav-2 p {
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    margin-left: 0.5rem;
+    width: fit-content;
+}
+
+.nav-2 p span {
+    background-color: #EDDED5;
+    padding: 0.2rem;
+    border-radius: 50%;
+}
+
+nav .nav-extra-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.2rem;
+}
+
+.nav-2 button {
+    width: fit-content;
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    padding: clamp(0.6rem, 0.481rem + 0.59vw, 1rem);
+    border-radius: 1.5rem;
+    background-color: white;
+    border: 0.1rem, solid black;
+    cursor: pointer;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+nav .burger-menu {
+    font-size: clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+    display: none;
+}
+
+/*------------------- line--------------------- */
+
+.line {
+    width: 100%;
+    height: 0.01rem;
+    background-color: #F4F4F5;
+    margin-bottom: clamp(0.8rem, 0.593rem + 1.04vw, 1.5rem);
+}
+
+/* --------------Hero Section----------------- */
+.hero {
+    width: 100%;
+    min-height: 80vh;
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-family: inter;
+    font-size: clamp(3rem, 1.519rem + 7.41vw, 8rem);
+    font-weight: 400;
+    line-height: clamp(2.7rem, 1.337rem + 6.81vw, 7.3rem);
+    margin-bottom: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+}
+
+.hero p {
+    font-size: clamp(1rem, 0.763rem + 1.19vw, 1.8rem);
+    margin-bottom: clamp(1.2rem, 0.963rem + 1.19vw, 2rem);
+}
+
+.hero button {
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    width: fit-content;
+    border: none;
+    padding: clamp(0.5rem, 0.352rem + 0.74vw, 1rem) clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+    background-color: black;
+    color: white;
+    border-radius: 1.5rem;
+    cursor: pointer;
+}
+
+/* ---------------logo-scroll------------------ */
+.logo-scroll{
+    margin-block: clamp(1rem, 0.704rem + 1.48vw, 2rem);
+    width: 100%;
+    overflow: hidden;
+    /* background: #ECECEC; */
+    /* padding-block: 2rem; */
+}
+
+.logo-scroll-inner{
+    width: 100%;
+    overflow: hidden;    
+}
+
+.scroll-track{
+    display: flex;
+    align-items: center;
+    gap: clamp(5rem, 0.714rem + 21.43vw, 20rem);
+    width: max-content;
+    animation: marquee 20s linear infinite;
+}
+
+.scroll-img{
+    height: clamp(3rem, 1.286rem + 8.57vw, 9rem);
+    width: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes marquee{
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(calc(-50% - clamp(2.5rem, 0.357rem + 10.71vw, 10rem)));
+    }
+
+    /* 
+    Moves track LEFT.
+    Breakdown:
+    -50%
+    → move half of duplicated track width
+    -10rem
+    → compensate for half of 20rem gap
+    Without -10rem:
+    jump appears at loop restart
+    */
+
+}
+
+
+/* --------------------- about-SIIIM ---------------- */
+
+.about-SIIM {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(3rem, 1.815rem + 5.93vw, 7rem);
+}
+
+.siim-card {
+    width: 24rem;
+    height: 27rem;
+    background-color: #F4F4F5;
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.siim-card h3 {
+    font-size: 2.2rem;
+    font-weight: 400;
+}
+
+.siim-card p {
+    font-size: 1rem;
+}
+
+.siim-card a {
+    color: black;
+}
+
+/* ----------------------- Work --------------------- */
+.work {
+    width: 100%;
+    /* background-color: red; */
+    margin-bottom: clamp(3rem, 1.815rem + 5.93vw, 7rem);
+}
+
+.work .title {
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    margin-bottom: clamp(1.2rem, 0.815rem + 1.93vw, 2.5rem);
+}
+
+.work-line {
+    width: 100%;
+    height: 0.01rem;
+    background-color: #E4E4E7;
+    margin-bottom: clamp(1.2rem, 0.815rem + 1.93vw, 2.5rem);
+}
+
+.work-selection-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(1.2rem, 0.815rem + 1.93vw, 2.5rem);
+}
+
+.work-selection-head h2 {
+    font-size: clamp(1.4rem, 0.689rem + 3.56vw, 3.8rem);
+    font-weight: 400;
+}
+
+.work-selection-head button {
+    background-color: white;
+    padding: clamp(0.5rem, 0.352rem + 0.74vw, 1rem) clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+    border-radius: 1.5rem;
+    border: 0.1rem solid black;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    cursor: pointer;
+}
+
+.work-list {
+    width: 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 
+        "work-item-1 work-item-2"
+        "work-item-3 work-item-4"
+    ;
+    gap: 2rem;
+}
+
+.img-scale {
+    width: 100%;
+    overflow: hidden;
+}
+
+.img-scale img{
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+    cursor: pointer;
+}
+
+.img-scale:hover img{
+    transform: scale(1.1);
+}
+
+
+.work-item-1 {
+    grid-area: work-item-1;
+    /* background-color: blue; */
+}
+
+.work-item-2 {
+    grid-area: work-item-2;
+    /* background-color: red; */
+}
+
+.work-item-3 {
+    grid-area: work-item-3;
+    /* background-color: antiquewhite ; */
+}
+
+.work-item-4 {
+    grid-area: work-item-4;
+    /* background-color: aquamarine; */
+}
+
+.work-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: clamp(0.5rem, 0.352rem + 0.74vw, 1rem);
+}
+
+.work-item-bottom p {
+    font-size: clamp(0.8rem, 0.681rem + 0.59vw, 1.2rem);
+}
+
+.work-item-bottom button {
+    padding: clamp(0.3rem, 0.241rem + 0.3vw, 0.5rem) clamp(0.5rem, 0.441rem + 0.3vw, 0.7rem);
+    border-radius: 2rem;
+    border: 0.1rem solid black;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: white;
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    cursor: pointer;
+}
+
+/* ----------------------------- Values--------------------------- */
+.values {
+    margin-bottom: clamp(4.2rem, 3.074rem + 5.63vw, 8rem);
+    /* background-color: aqua; */
+}
+
+.values-title {
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    margin-bottom: clamp(1.2rem, 0.815rem + 1.93vw, 2.5rem);
+}
+
+.values-line {
+    width: 100%;
+    height: 0.01rem;
+    background-color: #E4E4E7;
+    margin-bottom: clamp(2.2rem, 1.37rem + 4.15vw, 5rem)
+}
+
+.values-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(3rem, 1.815rem + 5.93vw, 7rem);
+}
+
+.values-card {
+    width: 24rem;
+    height: 27rem;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#card-id-1 {
+    background-color: #F1F5F9;
+    width: 24rem;
+    height: 27rem;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#card-id-1 p{
+    font-size: 0.9rem;
+}
+
+#card-id-1 h4 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 5rem;
+}
+
+#card-id-1 button {
+    width: fit-content;
+    font-size: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: black;
+    color: white;
+    border: none;
+    font-family: 'Times New Roman', Times, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border-radius: 2rem;
+    cursor: pointer;
+}
+
+.values-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-para-1 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.card-para-2 {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+#card-id-2 {
+    background-color: #F1F6F5;
+}
+
+#card-id-3 {
+    background-color: #F8F8F8;
+}
+
+#card-id-6 {
+    background-color: #F8F8F8;
+}
+
+#card-id-7 {
+    background-color: #F8EDE3;
+}
+
+#card-id-8 {
+    background-color: #FFFAE7;
+}
+
+/* ----------------------- Middle-matter ------------------------- */
+.middle-matter {
+    width: 44.5%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: clamp(2.6rem, 1.889rem + 3.56vw, 5rem);
+    margin-bottom: clamp(5rem, 2.037rem + 14.81vw, 15rem);
+}
+
+.matter-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.middle-matter h2 {
+    font-size: clamp(1.8rem, 1.148rem + 3.26vw, 4rem);
+    font-weight: 400;
+}
+
+.matter-bottom p {
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    text-align: justify;
+}
+
+.team .title {
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    margin-bottom: clamp(1.2rem, 0.815rem + 1.93vw, 2.5rem);
+}
+
+/* ---------------------------- Team ----------------------------- */
+.team-card-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#team-card-1 {
+    padding: 3rem;
+    width: 24rem;
+    height: 34rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: #F1F6F5;
+}
+
+#team-card-1 .para-top {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+#team-card-1 h4 {
+    font-size: 2.2rem;
+    font-weight: 400;
+}
+
+#team-card-1 .para-bottom {
+    font-size: 0.9rem;
+}
+
+#team-card-1 button {
+    width: fit-content;
+    font-size: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: black;
+    color: white;
+    border: none;
+    font-family: 'Times New Roman', Times, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border-radius: 2rem;
+    cursor: pointer;
+}
+
+.team-card {
+    width: 24rem;
+    height: 34rem;
+    /* background-color: aquamarine; */
+    display: flex;
+    flex-direction: column;
+}
+
+.team-img-cont {
+    width: 100%;
+    height: 90%;
+    position: relative;
+    overflow: hidden;
+}
+
+.team-img-cont img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.img-social {
+    position: absolute;
+    bottom: -5rem;
+    right: 5%;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    transition: bottom 0.5s ease, opacity 0.5s ease;
+    /* background-color: red; */
+}
+
+.img-social span{
+    font-size: 1.3rem;
+    padding: 0.8rem 0.9rem;
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+}
+
+.team-img-cont:hover .img-social{
+    bottom: 2rem;
+    opacity: 1;
+}
+
+.team-card-bottom {
+    width: 100%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.team-card-bottom p {
+    font-size: 1.2rem;
+}
+
+.team-card-bottom button {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    border: 0.1rem solid black;
+    background-color: white;
+    border-radius: 2rem;
+    cursor: pointer;
+}
+
+.team-card-bottom button:hover {
+    background-color: black;
+    color: white;
+}
+
+
+
+/* --------------Media Queries----------------- */
+@media (max-width: 900px) {
+    .nav-2 {
+        display: none;
+    }
+
+    nav .burger-menu {
+        display: block;
+    }
+} 
