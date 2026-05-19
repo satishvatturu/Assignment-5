@@ -57,10 +57,26 @@ nav {
 }
 
 .nav-2 a {
+    position: relative;
     text-decoration: none;
     color: black;
     font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
     width: fit-content;
+}
+
+.nav-2 a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.2rem;
+    width: 0%;
+    height: 0.15rem;
+    background-color: black;
+    transition: width 0.4s ease;
+}
+
+.nav-2 a:hover::after {
+    width: 100%;
 }
 
 .nav-2 p {
@@ -91,6 +107,11 @@ nav .nav-extra-line {
     border: 0.1rem, solid black;
     cursor: pointer;
     font-family: 'Times New Roman', Times, serif;
+}
+
+.nav-2 button:hover {
+    background-color: black;
+    color: white;
 }
 
 nav .burger-menu {
@@ -136,9 +157,13 @@ nav .burger-menu {
     border: none;
     padding: clamp(0.5rem, 0.352rem + 0.74vw, 1rem) clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
     background-color: black;
-    color: white;
+    color: lightgray;
     border-radius: 1.5rem;
     cursor: pointer;
+}
+
+.hero button:hover {
+    color: white;
 }
 
 /* ---------------logo-scroll------------------ */
@@ -268,6 +293,11 @@ nav .burger-menu {
     cursor: pointer;
 }
 
+.work-selection-head button:hover {
+    background-color: black;
+    color: white;
+}
+
 .work-list {
     width: 100%;
     min-height: 100vh;
@@ -338,6 +368,11 @@ nav .burger-menu {
     background-color: white;
     font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
     cursor: pointer;
+}
+
+.work-item-bottom button:hover {
+    background-color: black;
+    color: white;
 }
 
 /* ----------------------------- Values--------------------------- */
@@ -482,10 +517,16 @@ nav .burger-menu {
 }
 
 /* ---------------------------- Team ----------------------------- */
+.team {
+    margin-bottom: clamp(4.2rem, 3.074rem + 5.63vw, 8rem);
+}
+
 .team-card-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
 #team-card-1 {
@@ -534,11 +575,14 @@ nav .burger-menu {
     /* background-color: aquamarine; */
     display: flex;
     flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .team-img-cont {
     width: 100%;
-    height: 90%;
+    height: 87%;
     position: relative;
     overflow: hidden;
 }
@@ -569,6 +613,7 @@ nav .burger-menu {
     background-color: black;
     color: white;
     border-radius: 50%;
+    cursor: pointer;
 }
 
 .team-img-cont:hover .img-social{
@@ -601,6 +646,283 @@ nav .burger-menu {
 .team-card-bottom button:hover {
     background-color: black;
     color: white;
+}
+
+/* -------------------------- side-matter-------------------------- */
+.side-matter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: clamp(4.2rem, 3.074rem + 5.63vw, 8rem);
+}
+
+.side-container {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+.side-matter-item {
+    display: flex;
+    gap: clamp(5rem, 3.519rem + 7.41vw, 10rem);
+}
+
+.side-matter-item img {
+    height: 7rem;
+    object-fit: cover;
+    display: block;
+}
+
+.side-top-right {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.8rem, 1.444rem + 1.78vw, 3rem);
+}
+
+.side-top-right h3 {
+    font-size: clamp(1.5rem, 1.204rem + 1.48vw, 2.5rem);
+    font-weight: 400;
+}
+
+.side-top-right p {
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    text-align: justify;
+}
+
+
+.side-matter-line {
+    width: 100%;
+    height: 0.1rem;
+    background-color: #E4E4E7
+}
+
+/* ------------------------ contact-hero-------------------------- */
+.contact-hero {
+    width: 100%;
+    height: 80vh;
+    background-color: #F1F6F5;
+    padding: clamp(3rem, 1.815rem + 5.93vw, 7rem) clamp(2.5rem, 1.463rem + 5.19vw, 6rem);
+    display: flex;
+    margin-bottom: clamp(3rem, 1.815rem + 5.93vw, 7rem);
+}
+
+.contact-title {
+    flex: 3;
+}
+
+.contact-title p {
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+}
+
+.contact-hero-right {
+    flex: 7;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.2rem, 0.963rem + 1.19vw, 2rem);
+}
+
+.contact-hero-right h1 {
+    font-size: clamp(2.4rem, 1.689rem + 3.56vw, 4.8rem);
+    font-weight: 400;
+}
+
+.contact-hero-right p {
+    font-size: clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+}
+
+.contact-hero-right button {
+    width: fit-content;
+    padding: clamp(0.8rem, 0.741rem + 0.3vw, 1rem) clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+    border: none;
+    background-color: black;
+    color: white;
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    font-family: 'Times New Roman', Times, serif;
+    border-radius: 2rem;
+    cursor: pointer;
+}
+
+/* ---------------------------- Blog -------------------------------- */
+.blog {
+    margin-bottom: clamp(3rem, 1.815rem + 5.93vw, 7rem);
+}
+
+.blog .title {
+    font-size: clamp(0.7rem, 0.611rem + 0.44vw, 1rem);
+    margin-bottom: clamp(1.2rem, 0.815rem + 1.93vw, 2.5rem);
+}
+
+.blog-card-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.blog-card {
+    width: 24rem;
+    height: 32rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* background-color: red; */
+}
+
+.blog-img-container {
+    flex: 8;
+    overflow: hidden;
+}
+
+.blog-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-img-container img{
+    transform: scale(1.2);
+}
+
+.blog-card-desc {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.blog-card-para-1 {
+    /* background-color: #EDDED5; */
+    font-size: clamp(1rem, 0.941rem + 0.3vw, 1.2rem);
+    margin-bottom: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+}
+
+.blog-card-para-2 {
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+}
+
+/* -------------------------- footer ------------------------------ */
+.footer-1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 1.815rem + 5.93vw, 7rem);    
+}
+
+.footer-1-1 {
+    flex: 1;
+}
+
+.footer-1-1 img {
+    width: clamp(4rem, 3.022rem + 4.89vw, 7.3rem);
+    object-fit: cover;
+    display: block;
+    margin-bottom: clamp(2rem, 1.407rem + 2.96vw, 4rem);
+}
+
+.footer-1-1-icons {
+    display: flex;
+    gap: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+}
+
+.footer-1-1-icons span{
+    font-size: clamp(0.8rem, 0.681rem + 0.59vw, 1.2rem);
+    padding: 0.7rem 0.8rem;
+    background-color: #F0F8FF;
+    color: black;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.footer-1-2 {
+    flex: 1;
+}
+
+.footer-1-3 {
+    flex: 1;
+}
+
+.footer-1-4 {
+    flex: 1;
+}
+
+.footer-1-2, .footer-1-3, .footer-1-4 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-1-2 p {
+    font-size: clamp(1rem, 0.941rem + 0.3vw, 1.2rem);
+}
+
+.footer-1-line {
+    width: 100%;
+    height: 0.01rem;
+    background-color: #E4E4E7;
+}
+
+.footer-1-2 a {
+    position: relative;
+    text-decoration: none;
+    color: black;
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    width: fit-content;
+}
+
+.footer-1-2 a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.2rem;
+    width: 0%;
+    height: 0.15rem;
+    background-color: black;
+    transition: width 0.4s ease;
+}
+
+.footer-1-2 a:hover::after {
+    width: 100%;
+}
+
+.footer-btn {
+    margin-top: clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+    width: fit-content;
+    padding: clamp(0.8rem, 0.741rem + 0.3vw, 1rem) clamp(1rem, 0.852rem + 0.74vw, 1.5rem);
+    border: none;
+    background-color: black;
+    color: white;
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    font-family: 'Times New Roman', Times, serif;
+    border-radius: 2rem;
+    cursor: pointer;
+}
+
+
+.footer-1-line {
+    margin-bottom: clamp(1rem, 0.852rem + 0.74vw, 2rem);
+}
+
+.footer-2-bottom {
+    color: #9F9FA9;
+    font-size: clamp(0.8rem, 0.741rem + 0.3vw, 1rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-2-bottom p span {
+    color: black;
+    text-decoration: underline;
+}
+
+.foot-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
 }
 
 
