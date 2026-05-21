@@ -375,7 +375,7 @@ nav .burger-menu {
     color: white;
 }
 
-/* ----------------------------- Values--------------------------- */
+/* ---------------Values--------------------------- */
 .values {
     margin-bottom: clamp(4.2rem, 3.074rem + 5.63vw, 8rem);
     /* background-color: aqua; */
@@ -928,7 +928,8 @@ nav .burger-menu {
 
 
 /* --------------Media Queries----------------- */
-@media (max-width: 900px) {
+@media (max-width: 990px) {
+
     .nav-2 {
         display: none;
     }
@@ -936,4 +937,62 @@ nav .burger-menu {
     nav .burger-menu {
         display: block;
     }
+
+    .value-empty {
+        display: none;
+        width: 0;
+        height: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    .middle-matter {
+        width: 100%
+    }
+
+    .matter-bottom {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .middle-matter h2 {
+        text-align: center;
+    }
+
+    .matter-bottom p {
+        text-align: center;
+    }
+
+    .team-card-container {
+        justify-content: center;
+    }
+
+    .side-matter {
+        justify-content: center;
+    }
+
+    .side-matter-item {
+        flex-direction: column;
+    }
+
+    .contact-hero {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .work-list {
+        width: 100%;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr 1fr 1fr;
+        grid-template-areas: 
+            "work-item-1"
+            "work-item-2"
+            "work-item-3"
+            "work-item-4"
+        ;
+        gap: 2rem;
+    }
+
 } 
